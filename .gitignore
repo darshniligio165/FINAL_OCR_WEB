@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual Environment
+venv/
+ocrui/
+
+# macOS
+.DS_Store
+
+# Uploaded PDFs
+static/uploads/*
+!static/uploads/.gitkeep
+
+# Generated output
+static/output/*
+!static/output/.gitkeep
+
+# Temporary files
+temp/*
+!temp/.gitkeep
+
+# Generated OCR files
+*.docx
+*.txt
+processed.png
+resized.png
+page_*.png
+
+# IDE
+.vscode/
+.idea/
+
+# Environment variables
+.env

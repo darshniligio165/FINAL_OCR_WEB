@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Agentic OCR</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+
+<body>
+
+    <div class="toolbar">
+
+        <input type="file" id="pdfFile" accept=".pdf">
+
+        <button id="uploadBtn">
+            Upload PDF
+        </button>
+
+        <button id="processBtn">
+            Process OCR
+        </button>
+
+        <button id="downloadBtn">
+            Download DOCX
+        </button>
+
+    </div>
+
+    <div class="container">
+
+        <!-- LEFT PANEL -->
+        <div class="left-panel">
+
+            <h2>Uploaded PDF</h2>
+
+            <!-- Every PDF page will be inserted here -->
+            <div id="pdf-container"></div>
+
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="right-panel">
+
+            <h2>Reconstructed Word</h2>
+
+            <!-- Every reconstructed page will be inserted here -->
+            <div id="doc-container">
+
+                Waiting for OCR...
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+
+    <script src="/static/js/pdf_viewer.js"></script>
+
+    <script src="/static/js/app.js"></script>
+
+</body>
+
+</html>
