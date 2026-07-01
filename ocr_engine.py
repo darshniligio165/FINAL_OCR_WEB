@@ -6,20 +6,12 @@ import pytesseract
 from datetime import datetime
 
 from PIL import Image
-# from pdf2image import convert_from_path
 from docx import Document
 from ollama import Client
-
-# ==================================================
-# TESSERACT
-# ==================================================
 
 pytesseract.pytesseract.tesseract_cmd = (
     "/opt/homebrew/bin/tesseract"
 )
-# ==================================================
-# OLLAMA
-# ==================================================
 
 client = Client(
     host="http://10.4.32.58:11434"
@@ -27,9 +19,6 @@ client = Client(
 
 MODEL_NAME = "qwen2.5vl:7b"
 
-# ==================================================
-# PREPROCESS IMAGE
-# ==================================================
 
 def preprocess_image(image_path):
 
@@ -68,9 +57,6 @@ def preprocess_image(image_path):
     return processed_path
 
 
-# ==================================================
-# TESSERACT OCR
-# ==================================================
 
 def extract_with_tesseract(image_path):
 
@@ -85,9 +71,6 @@ def extract_with_tesseract(image_path):
     return text.strip()
 
 
-# ==================================================
-# QWEN RECONSTRUCTION
-# ==================================================
 
 def reconstruct_with_qwen(
     image_path,
@@ -212,9 +195,6 @@ def is_blank_page(image_path):
     return ratio < 0.003
 
 
-# ==================================================
-# IMAGE OCR
-# ==================================================
 
 def process_image(image_path):
 
@@ -268,9 +248,6 @@ def process_image(image_path):
     return final_text
 
 
-# ==================================================
-# PDF OCR
-# ==================================================
 
 def process_pdf(pdf_path):
 
@@ -363,10 +340,6 @@ def save_text(
         f"\nSaved: {filename}"
     )
 
-
-# ==================================================
-# SAVE DOCX
-# ==================================================
 
 from docx import Document
 

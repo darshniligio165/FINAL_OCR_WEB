@@ -16,10 +16,13 @@
 
     <div class="toolbar">
 
-        <input type="file" id="pdfFile" accept=".pdf">
+        <input
+    type="file"
+    id="pdfFile"
+    accept=".pdf,.png,.jpg,.jpeg,.bmp,.tif,.tiff">
 
         <button id="uploadBtn">
-            Upload PDF
+            Upload file
         </button>
 
         <button id="processBtn">
@@ -37,7 +40,7 @@
         <!-- LEFT PANEL -->
         <div class="left-panel">
 
-            <h2>Uploaded PDF</h2>
+            <h2>Uploaded file</h2>
 
             <!-- Every PDF page will be inserted here -->
             <div id="pdf-container"></div>

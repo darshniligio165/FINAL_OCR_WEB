@@ -150,3 +150,15 @@ iframe{
     font-size:16px;
 
 }
+
+.uploaded-image{
+
+    width:100%;
+
+    height:auto;
+
+    border:1px solid #ccc;
+
+    border-radius:8px;
+
+}

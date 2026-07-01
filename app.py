@@ -1,4 +1,4 @@
-from ocr_engine import process_pdf
+from ocr_engine import process_pdf, process_image, save_docx
 from fastapi import FastAPI, Request, UploadFile, File
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
@@ -25,7 +25,7 @@ async def home(request: Request):
 
 
 @app.post("/upload")
-async def upload_pdf(file: UploadFile = File(...)):
+async def upload_file(file: UploadFile = File(...)):
 
     upload_path = os.path.join("static/uploads", file.filename)
 
@@ -50,15 +50,38 @@ from ocr_engine import process_pdf
 @app.post("/process")
 async def process(req: OCRRequest):
 
-    pdf_path = f"static/uploads/{req.filename}"
+    file_path = f"static/uploads/{req.filename}"
 
     print("=" * 60)
     print("STARTING OCR")
-    print("PDF:", pdf_path)
+    print("FILE:", file_path)
 
     try:
 
-        text = process_pdf(pdf_path)
+        extension = os.path.splitext(file_path)[1].lower()
+
+   
+        if extension == ".pdf":
+
+            text = process_pdf(file_path)
+
+        
+        elif extension in [".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff"]:
+
+            text = process_image(file_path)
+
+            # Save image OCR as DOCX too
+            save_docx(
+                text,
+                "static/output/reconstructed.docx"
+            )
+
+        else:
+
+            return {
+                "success": False,
+                "error": "Unsupported file type."
+            }
 
         print("OCR FINISHED")
         print("=" * 60)
